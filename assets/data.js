@@ -80,10 +80,10 @@ window.SITE = {
             "Led Supply Chain cloud solution design for dropship, internal manufacturing and hardware RFQ flows.",
             "Shaped the ERP roadmap on the procurement leadership team and with Oracle Product Development.",
             "Security lead for Source-to-Procure applications, implementing data and functional security under SOX."],
-      tech: ["Oracle ERP Cloud", "Procurement", "Supply Chain", "SOX security"],
+      tech: ["Oracle ERP Cloud", "Procurement", "Supply Chain", "Roles & data security", "SOX"],
       outcome: "140K employees across 110 legal entities and 500+ catalogs moved to cloud procurement.",
       motif: ["layers", ["EXPERIENCE", "PROCESS · P2P", "ERP CLOUD", "INTEGRATION · B2B", "CONTROLS · SOX"]],
-      tags: ["erp", "procurement", "supply", "ea", "oracle", "cloud", "leadership", "strategy", "architecture"] },
+      tags: ["erp", "procurement", "supply", "ea", "oracle", "cloud", "leadership", "strategy", "architecture", "governance"] },
 
     { id: "lakehouse", size: "std", title: "ERP data on a lakehouse", kicker: "Data architecture", org: "Independent consulting", years: "2025 –",
       summary: "Enterprise data models for a global semiconductor manufacturer's Oracle Fusion Cloud ERP program, from supply chain and costing to order-to-cash.",
@@ -175,7 +175,7 @@ window.SITE = {
       tech: ["React", "Node.js", "TypeScript", "Supabase", "AWS", "GCP", "GitHub CI/CD"],
       outcome: "Working applications in production clouds, built hands-on.",
       motif: ["layers", ["UI · REACT", "API · NODE", "DATA · SUPABASE", "CLOUD · AWS / GCP"]],
-      tags: ["fullstack", "cloud", "build", "consulting"] },
+      tags: ["fullstack", "apis", "cloud", "build", "consulting"] },
 
     { id: "migration", size: "small", title: "ERP migrations & Field Service SCM", kicker: "Foundation", org: "Oracle Consulting & Application Labs", years: "2005 – 2016",
       summary: "P2P, SCM, Financials and CRM programs for Fortune 500 retail and hardware clients and a leading chip manufacturer.",
