@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design · Vamsi KG</title>
+<meta name="description" content="Vamsi Krishna G: enterprise technology from strategy to systems to software. ERP, data, AI, architecture and engineering across Oracle, Meta and independent consulting.">
+<link rel="canonical" href="https://www.vamsikg.com/design/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Design · Vamsi KG">
+<meta property="og:description" content="Vamsi Krishna G: enterprise technology from strategy to systems to software. ERP, data, AI, architecture and engineering across Oracle, Meta and independent consulting.">
+<meta property="og:url" content="https://www.vamsikg.com/design/">
+<meta name="theme-color" content="#f4f3ef">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141414'/%3E%3Crect x='7' y='7' width='8' height='8' fill='%23f4f3ef'/%3E%3Crect x='17' y='17' width='8' height='8' fill='%23e2542b'/%3E%3Cpath d='M11 15v6h6' stroke='%23f4f3ef' stroke-width='1.5' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body data-page="design">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">VAMSI<span>·</span>KG</a>
+    <nav class="nav" aria-label="Main">
+      <button type="button" class="explore-btn" data-explore>Explore <span class="kbd">/</span></button>
+      <a href="/projects/">Projects</a><a href="/design/" aria-current="page">Design</a><a href="/lab/">Lab</a><a href="/thinking/">Thinking</a><a href="/about/">About</a>
+    </nav>
+    <a class="talk" href="/talk/">Contact</a>
+  </div>
+</header>
+<main id="main">
+<section class="intro">
+  <div class="wrap">
+    <div class="eyebrow mono">Design</div>
+    <h1 class="display">Design.</h1>
+    <p class="lede">Diagrams and interfaces from my own work, and the reasoning behind them.</p>
+  </div>
+</section>
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow mono">Annotated · Readiness check</div>
+    <div class="anno">
+      <figure class="gates-fig" id="gates-fig">
+        <span class="gf-kicker">READINESS CHECK · GERMANY BUSINESS UNIT</span>
+        <h3>Three gates: the outcome</h3>
+        <p class="gf-sub">One question to the read-only agent: is the business unit ready for its first requisition and purchase order?</p>
+        <div class="gf-pills" data-pin="3"><span>6 Fusion reads</span><span>1 OIC call</span><span>≈5 AI units</span><span>0 changes to Fusion</span></div>
+        <div class="gf-gates">
+          <div class="gate ok" data-pin="1">
+            <div class="gate-h"><span class="gate-ico" aria-hidden="true">✓</span><div><small>GATE 1</small><b>Can we create the inventory organization?</b></div></div>
+            <span class="gate-s">READY</span>
+            <dl><div><dt>CHECKED</dt><dd>Locations, legal entity, primary ledger, business unit; Materials Management function</dd></div>
+            <div><dt>SOURCE</dt><dd><div class="src"><span>Fusion</span><span class="f">FSCR order</span></div></dd></div></dl>
+          </div>
+          <div class="gate bad" data-pin="2">
+            <div class="gate-h"><span class="gate-ico" aria-hidden="true">✕</span><div><small>GATE 2</small><b>Can we raise a requisition?</b></div></div>
+            <span class="gate-s">BLOCKED</span>
+            <dl><div><dt>BOTTLENECK</dt><dd><b>Validate Items Against PLM Release</b>, the enterprise’s custom task at 206.5</dd></div>
+            <div class="ev"><b>PART-1001</b> In Work, rev B in PLM · Production in Fusion<br><b>PART-1002</b> unit Ea in Fusion · box in PLM</div>
+            <div><dt>OWNER</dt><dd><span class="owner" data-pin="4"><i>EN</i>Engineering (PLM) / Product data</span></dd></div>
+            <div><dt>SOURCE</dt><dd><div class="src" data-pin="5"><span class="p">PLM (staged)</span><span class="o">via OIC</span><span>Fusion items</span></div></dd></div></dl>
+          </div>
+          <div class="gate part">
+            <div class="gate-h"><span class="gate-ico" aria-hidden="true">◐</span><div><small>GATE 3</small><b>Can we release a purchase order?</b></div></div>
+            <span class="gate-s">READY ON CHECKED ITEMS</span>
+            <dl><div><dt>CHECKED</dt><dd>3 inventory orgs, 5 active procurement agents</dd></div>
+            <div data-pin="6"><dt>NOT CHECKED</dt><dd>3 business functions (export only); supplier sites assigned to the BU (master data)</dd></div></dl>
+          </div>
+        </div>
+        <p class="gf-foot">Fixed rules decide each status in Oracle’s FSCR order; the agent only writes the note. Fusion 26D demo environment; PLM data staged and labelled.</p>
+      </figure>
+      <ol class="anno-notes" id="anno-notes" aria-label="Design notes"></ol>
+    </div>
+  </div>
+</section>
+<section class="rule">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:0">
+      <div><div class="eyebrow mono">Gallery</div><h2 class="h2">Diagrams & interfaces.</h2></div>
+      <div class="chips" id="g-filter" style="justify-content:flex-end"></div>
+    </div>
+    <div class="gallery" id="gallery"></div>
+    <p class="mono muted">From the Fun with Fusion series. Oracle demo environment, staged data labelled.</p>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span class="mono">© 2026 Vamsi Krishna G · Dallas, TX</span>
+    <nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/design/">Design</a><a href="/lab/">Lab</a><a href="/thinking/">Thinking</a><a href="/about/">About</a><a data-linkedin href="https://www.linkedin.com/in/vamsi-krishna-enterprise" target="_blank" rel="noopener">LinkedIn ↗</a><a data-email href="mailto:vamsikgg@gmail.com">Email</a></nav>
+  </div>
+</footer>
+<script src="/assets/data.js"></script>
+<script src="/assets/site.js"></script>
+</body>
+</html>

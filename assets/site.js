@@ -18,6 +18,7 @@
   var ITEMS = [].concat(
     S.work.map(function (w) { return { kind: "Project", id: w.id, title: w.title, summary: w.summary, meta: w.org, tags: w.tags, url: "/projects/#" + w.id, text: [w.title, w.summary, w.org, w.kicker, (w.tech || []).join(" "), (w.did || []).join(" ")].join(" ") }; }),
     S.lab.map(function (l) { return { kind: "Lab", id: l.id, title: l.title, summary: l.trying, meta: l.status, tags: l.tagKeys, url: "/lab/#" + l.id, text: [l.title, l.trying, l.built, l.tags.join(" ")].join(" ") }; }),
+    S.design.gallery.map(function (g) { return { kind: "Design", id: g.id, title: g.title, summary: g.note, meta: g.type, tags: [], url: g.url || "/design/#" + g.id, text: [g.title, g.note, g.type, "design"].join(" ") }; }),
     S.thinking.map(function (t) { return { kind: "Thinking", id: t.id, title: t.title, summary: t.summary, meta: t.state, tags: t.tags, url: "/thinking/#" + t.id, text: [t.title, t.summary].join(" ") }; }),
     S.roles.map(function (r) { return { kind: "Career", id: r.id, title: r.org, summary: r.title + " · " + r.years, meta: r.years, tags: [], url: "/projects/#career", text: [r.org, r.title, r.context, r.did.join(" "), r.tech.join(" ")].join(" ") }; })
   );
@@ -74,7 +75,7 @@
     '<div class="or mono">or</div>' +
     '<label class="search"><span class="mono" aria-hidden="true">⌕</span><input type="search" placeholder="Search everything…" aria-label="Search everything" autocomplete="off"></label>' +
     '<div class="pal-results" role="list"></div>' +
-    '<nav class="pal-pages" aria-label="Pages"><a href="/">Home</a><a href="/projects/">Work</a><a href="/lab/">Lab</a><a href="/thinking/">Thinking</a><a href="/about/">About</a><a href="/talk/">Let’s talk →</a></nav>' +
+    '<nav class="pal-pages" aria-label="Pages"><a href="/">Home</a><a href="/projects/">Projects</a><a href="/design/">Design</a><a href="/lab/">Lab</a><a href="/thinking/">Thinking</a><a href="/about/">About</a><a href="/talk/">Contact</a></nav>' +
     "</div>";
   document.body.appendChild(pal);
   var palInput = $("input", pal), palRes = $(".pal-results", pal), activeLens = -1;
@@ -187,6 +188,13 @@
     });
 
     if (reduce || !pulse.animate) return;
+    $$(".edge", svg).forEach(function (p, i) {
+      var dashed = p.getAttribute("stroke-dasharray"), L = p.getTotalLength();
+      p.style.strokeDasharray = L; p.style.strokeDashoffset = L;
+      p.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: 700, delay: 120 + i * 70, easing: "cubic-bezier(.2,.7,.2,1)", fill: "forwards" })
+        .onfinish = function (ev) { p.style.strokeDasharray = dashed || ""; p.style.strokeDashoffset = ""; ev.target.cancel(); };
+    });
+    $$(".node", svg).forEach(function (n, i) { n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: i * 60, fill: "backwards" }); });
     function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
     function run() {
       if (busy || hovering || document.hidden) return;
@@ -294,8 +302,10 @@
 
     /* case study sheet */
     var sheet = document.createElement("dialog"); sheet.className = "sheet"; document.body.appendChild(sheet);
-    function openCase(id, push) {
+    var lastCard = null, canVT = !!document.startViewTransition && !reduce;
+    function openCase(id, push, card) {
       var w = S.work.filter(function (x) { return x.id === id; })[0]; if (!w) return;
+      function fill() {
       sheet.innerHTML = '<div class="sheet-close"><span class="mono muted">' + esc(w.org) + " · " + esc(w.years) + '</span><button type="button">Close</button></div><div class="sheet-in">' +
         '<div><div class="eyebrow mono">' + esc(w.kicker) + "</div><h2>" + esc(w.title) + "</h2></div>" +
         (w.motif ? motif(w.motif) : "") +
@@ -305,14 +315,36 @@
         '<div class="block"><div class="mono">Result</div><p class="outcome">' + esc(w.outcome) + "</p></div>" +
         (w.link ? '<a class="btn ghost" href="' + w.link + '">Lab notes →</a>' : "") +
         "</div>";
-      $(".sheet-close button", sheet).addEventListener("click", function () { sheet.close(); });
+      $(".sheet-close button", sheet).addEventListener("click", closeCase);
       if (!sheet.open) sheet.showModal();
       sheet.scrollTop = 0;
+      }
+      lastCard = card || document.getElementById(id);
+      if (card && canVT && !sheet.open) {
+        sheet.classList.add("vt"); card.style.viewTransitionName = "case";
+        var t = document.startViewTransition(function () { card.style.viewTransitionName = ""; fill(); sheet.style.viewTransitionName = "case"; });
+        t.ready.catch(function () {});
+        t.finished.then(clr, clr);
+        function clr() { sheet.style.viewTransitionName = ""; card.style.viewTransitionName = ""; }
+      } else { sheet.classList.remove("vt"); fill(); }
       if (push) history.replaceState(null, "", location.pathname + location.search + "#" + id);
     }
-    sheet.addEventListener("click", function (e) { if (e.target === sheet) sheet.close(); });
+    var closing = false;
+    function closeCase() {
+      if (!sheet.open || closing) return;
+      var card = lastCard;
+      if (canVT && card && !card.hidden && sheet.classList.contains("vt")) {
+        closing = true; sheet.style.viewTransitionName = "case";
+        var t = document.startViewTransition(function () { sheet.style.viewTransitionName = ""; sheet.close(); card.style.viewTransitionName = "case"; });
+        t.ready.catch(function () {});
+        t.finished.then(done, done);
+        function done() { card.style.viewTransitionName = ""; sheet.style.viewTransitionName = ""; closing = false; if (sheet.open) sheet.close(); }
+      } else sheet.close();
+    }
+    sheet.addEventListener("cancel", function (e) { e.preventDefault(); closeCase(); });
+    sheet.addEventListener("click", function (e) { if (e.target === sheet) closeCase(); });
     sheet.addEventListener("close", function () { if (location.hash && location.hash !== "#career") history.replaceState(null, "", location.pathname + location.search); });
-    grid.addEventListener("click", function (e) { var m = e.target.closest(".mod"); if (m) openCase(m.getAttribute("data-id"), true); });
+    grid.addEventListener("click", function (e) { var m = e.target.closest(".mod"); if (m) openCase(m.getAttribute("data-id"), true, m); });
     var h = location.hash.slice(1); if (h && h !== "career") setTimeout(function () { openCase(h, false); }, 250);
     window.addEventListener("hashchange", function () { var k = location.hash.slice(1); if (k && k !== "career") openCase(k, false); });
 
@@ -372,6 +404,86 @@
     }).join("");
   }
 
+  function design() {
+    /* annotated piece: numbered pins on the figure, notes beside it */
+    var fig = $("#gates-fig"), list = $("#anno-notes");
+    list.innerHTML = S.design.notes.map(function (n) {
+      return '<li data-note="' + n.pin + '" tabindex="0"><span class="pin-n">' + n.pin + '</span><div><b class="hand">' + esc(n.title) + "</b><p>" + esc(n.text) + "</p></div></li>";
+    }).join("");
+    $$("[data-pin]", fig).forEach(function (t) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "pin"; b.textContent = t.getAttribute("data-pin");
+      b.setAttribute("aria-label", "Note " + t.getAttribute("data-pin")); t.appendChild(b);
+    });
+    function lite(n, on) {
+      $$('[data-pin="' + n + '"]', fig).forEach(function (t) { t.classList.toggle("lit", on); });
+      $$('[data-note="' + n + '"]', list).forEach(function (t) { t.classList.toggle("lit", on); });
+    }
+    $$("li", list).forEach(function (li) {
+      var n = li.getAttribute("data-note");
+      ["mouseenter", "focus"].forEach(function (ev) { li.addEventListener(ev, function () { lite(n, true); }); });
+      ["mouseleave", "blur"].forEach(function (ev) { li.addEventListener(ev, function () { lite(n, false); }); });
+    });
+    $$(".pin", fig).forEach(function (b) {
+      var n = b.textContent;
+      b.addEventListener("mouseenter", function () { lite(n, true); });
+      b.addEventListener("mouseleave", function () { lite(n, false); });
+      b.addEventListener("click", function () { var li = $('[data-note="' + n + '"]', list); li.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" }); li.focus(); });
+    });
+
+    /* gallery */
+    var G = S.design.gallery, grid = $("#gallery"), chips = $("#g-filter");
+    var types = ["All"].concat(G.map(function (g) { return g.type; }).filter(function (t, i, a) { return a.indexOf(t) === i; }));
+    chips.innerHTML = types.map(function (t, i) { return '<button type="button" class="chip" data-type="' + t + '" aria-pressed="' + (i === 0) + '">' + t + "</button>"; }).join("");
+    grid.innerHTML = G.map(function (g) {
+      var media = g.live ? '<div class="g-live" data-live></div>' : '<img src="' + g.src + '" width="' + g.w + '" height="' + g.h + '" alt="' + esc(g.title) + '" loading="lazy" decoding="async">';
+      var inner = '<div class="g-media">' + media + '</div><div class="g-cap"><span class="mono">' + g.type + "</span><b>" + esc(g.title) + "</b></div>";
+      return g.live ? '<div class="g-item" id="' + g.id + '" data-type="' + g.type + '" data-cursor="Try it">' + inner + "</div>"
+                    : '<button type="button" class="g-item" id="' + g.id + '" data-id="' + g.id + '" data-type="' + g.type + '" data-cursor="View">' + inner + "</button>";
+    }).join("");
+    var live = $("[data-live]", grid); if (live) heroMap(live);
+    chips.addEventListener("click", function (e) {
+      var c = e.target.closest(".chip"); if (!c) return;
+      var t = c.getAttribute("data-type");
+      $$(".chip", chips).forEach(function (x) { x.setAttribute("aria-pressed", String(x === c)); });
+      $$(".g-item", grid).forEach(function (it) { it.hidden = t !== "All" && it.getAttribute("data-type") !== t; });
+    });
+
+    /* lightbox */
+    var box = document.createElement("dialog"); box.className = "lightbox"; document.body.appendChild(box);
+    var imgs = G.filter(function (g) { return !g.live; }), cur = 0;
+    function show(i) {
+      cur = (i + imgs.length) % imgs.length; var g = imgs[cur];
+      box.innerHTML = '<div class="lb-bar"><span class="mono">' + (cur + 1) + " / " + imgs.length + " · " + g.type + '</span><span class="lb-btns"><button type="button" data-prev aria-label="Previous">←</button><button type="button" data-next aria-label="Next">→</button><button type="button" data-x>Close</button></span></div>' +
+        '<figure><img src="' + g.src + '" alt="' + esc(g.title) + '"><figcaption><b>' + esc(g.title) + "</b><p>" + esc(g.note) + "</p></figcaption></figure>";
+      $("[data-prev]", box).onclick = function () { show(cur - 1); };
+      $("[data-next]", box).onclick = function () { show(cur + 1); };
+      $("[data-x]", box).onclick = function () { box.close(); };
+      if (!box.open) box.showModal();
+      history.replaceState(null, "", "#" + g.id);
+    }
+    box.addEventListener("click", function (e) { if (e.target === box) box.close(); });
+    box.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") show(cur + 1); if (e.key === "ArrowLeft") show(cur - 1); });
+    box.addEventListener("close", function () { history.replaceState(null, "", location.pathname); });
+    grid.addEventListener("click", function (e) {
+      var b = e.target.closest("button.g-item"); if (!b) return;
+      show(imgs.map(function (g) { return g.id; }).indexOf(b.getAttribute("data-id")));
+    });
+    var hi = imgs.map(function (g) { return g.id; }).indexOf(location.hash.slice(1));
+    if (hi > -1) show(hi);
+
+    /* cursor label, fine pointers only */
+    if (window.matchMedia("(pointer: fine)").matches) {
+      var lab = document.createElement("div"); lab.className = "cursor-label mono"; lab.setAttribute("aria-hidden", "true"); document.body.appendChild(lab);
+      grid.addEventListener("pointermove", function (e) {
+        var it = e.target.closest(".g-item");
+        if (!it) { lab.classList.remove("on"); return; }
+        lab.textContent = it.getAttribute("data-cursor"); lab.classList.add("on");
+        lab.style.transform = "translate(" + (e.clientX + 16) + "px," + (e.clientY + 16) + "px)";
+      });
+      grid.addEventListener("pointerleave", function () { lab.classList.remove("on"); });
+    }
+  }
+
   function thinking() { $("#ideas").innerHTML = S.thinking.map(ideaHTML).join(""); }
 
   function talk() {
@@ -398,6 +510,7 @@
   if (page === "work") work();
   if (page === "lab") lab();
   if (page === "thinking") thinking();
+  if (page === "design") design();
   if (page === "talk") talk();
   if (page === "about") nowBlock();
 

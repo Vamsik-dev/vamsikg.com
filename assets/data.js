@@ -267,6 +267,32 @@ window.SITE = {
       summary: "", tags: ["ai", "data"] }
   ],
 
+  /* Design page. Gallery notes describe visible design choices; edit freely. */
+  design: {
+    notes: [
+      { pin: 1, title: "Colour carries status, nothing else", text: "Green, red and blue appear only on the gate bars and status icons. Everything else stays neutral, so status reads at a glance." },
+      { pin: 2, title: "Only the blocked gate is loud", text: "It gets the shadow, the warm tint and the evidence box. A ready gate needs no attention." },
+      { pin: 3, title: "The cost of the answer, up front", text: "Reads, calls, AI units and changes made, before any result. Trust starts with what the agent touched." },
+      { pin: 4, title: "An owner, so someone can act", text: "A bottleneck without an owner is just a complaint." },
+      { pin: 5, title: "Every claim shows its source", text: "Chips say where each fact came from, and when data is staged, it says so." },
+      { pin: 6, title: "“Not checked” is shown, not hidden", text: "Where there's no way to verify, the diagram says so instead of implying it's fine." }
+    ],
+    gallery: [
+      { id: "route", type: "Diagram", src: "/assets/design/route.png", w: 1800, h: 866, title: "The setup order is the route",
+        note: "A transit map for setup tasks: the order is the line, and the gates are the stops leadership asks about." },
+      { id: "foundation", type: "Data", src: "/assets/design/foundation.png", w: 1800, h: 855, title: "One late setup, six programs",
+        note: "Bars for reach, cards for consequence. The one flow actually built is the only warm one, and the whole thing is labelled an illustration." },
+      { id: "architecture", type: "Diagram", src: "/assets/design/architecture.png", w: 1800, h: 450, title: "How it fits together",
+        note: "Four systems, one colour each, and a single dashed line for the step that happens only once." },
+      { id: "resolver", type: "Interface", src: "/assets/design/resolver.png", w: 1800, h: 923, title: "The resolver, set as a terminal",
+        note: "A real run, presented so the one custom task is the only highlighted row." },
+      { id: "workflow", type: "Interface", src: "/assets/design/workflow.png", w: 1800, h: 612, title: "Readiness workflow in AI Agent Studio",
+        note: "The agent as built: reads, code, one external call, and the AI-written note last." },
+      { id: "sitemap", type: "System", live: true, title: "This site’s system map", url: "/",
+        note: "Drawn in SVG. Every node is a link into the projects, and a signal travels one route at a time." }
+    ]
+  },
+
   now: {
     year: "2026",
     exploring: ["AI × ERP", "Agentic enterprise systems", "Knowledge representation", "Intelligent automation", "Enterprise architecture", "Modern software engineering"],
