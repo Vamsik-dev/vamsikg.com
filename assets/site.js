@@ -1,7 +1,7 @@
 /* vamsikg.com — shared behaviour. Plain JS, no dependencies. */
 (function () {
   "use strict";
-  var S = window.SITE;
+  var S = window.SITE, EMAIL = S.email.join("@");
   var page = document.body.getAttribute("data-page");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.documentElement.classList.remove("no-js");
@@ -501,7 +501,7 @@
       var name = $("#t-name").value.trim(), org = $("#t-org").value.trim(), msg = $("#t-msg").value.trim(), from = $("#t-email").value.trim();
       var subject = intent + (org ? " — " + org : "");
       var body = msg + "\n\n— " + name + (org ? ", " + org : "") + (from ? "\n" + from : "");
-      location.href = "mailto:" + S.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
       $("#sent-note").hidden = false;
     });
   }
@@ -516,7 +516,7 @@
 
   /* footer links from data */
   $$("[data-linkedin]").forEach(function (a) { a.href = S.linkedin; });
-  $$("[data-email]").forEach(function (a) { a.href = "mailto:" + S.email; });
+  $$("[data-email]").forEach(function (a) { a.href = "mailto:" + EMAIL; if (a.hasAttribute("data-show")) a.textContent = EMAIL; });
 
   /* reveal on scroll */
   if ("IntersectionObserver" in window && !reduce) {

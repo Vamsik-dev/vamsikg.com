@@ -1,7 +1,7 @@
 /* All site content lives here. Source: master resume (2026-12-02) and the
    "Fun with Fusion #1" article. Edit text here; pages render from it. */
 window.SITE = {
-  email: "vamsikgg@gmail.com",
+  email: ["hello", "g3seven.com"], /* joined in site.js so the address is not in page source */
   linkedin: "https://www.linkedin.com/in/vamsi-krishna-enterprise",
 
   facets: {
