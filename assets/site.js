@@ -219,7 +219,9 @@
   /* ---------- pages ---------- */
   function home() {
     heroMap($("#sysmap"));
-    var root = $("#explore"), fac = $(".facets", root), res = $(".results", root), note = $(".r-note", root), count = $("[data-count]", root);
+    var root = $("#explore");
+    if (root) {
+    var fac = $(".facets", root), res = $(".results", root), note = $(".r-note", root), count = $("[data-count]", root);
     fac.innerHTML = facetHTML();
     var pool = ITEMS.filter(function (it) { return it.kind !== "Career"; });
     function render() {
@@ -241,6 +243,7 @@
     fac.addEventListener("click", function (e) { var c = e.target.closest(".chip"); if (!c) return; c.setAttribute("aria-pressed", String(c.getAttribute("aria-pressed") !== "true")); render(); });
     $("[data-clear]", root).addEventListener("click", function () { $$(".chip", fac).forEach(function (c) { c.setAttribute("aria-pressed", "false"); }); render(); });
     render();
+    }
 
     /* living diagram: tap to open on touch */
     $$(".blk").forEach(function (b) {
