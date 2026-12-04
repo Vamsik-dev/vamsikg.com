@@ -274,7 +274,7 @@
     fac.innerHTML = facetHTML();
     grid.innerHTML = S.work.map(function (w, i) {
       var head = '<span class="mono"><span>' + esc(w.kicker) + "</span><span>" + esc(w.years) + "</span></span>";
-      var metric = w.metric ? '<div class="metric">' + esc(w.metric[0]) + "<small>" + esc(w.metric[1]) + "</small></div>" : "";
+      var metric = ""; /* outcomes read as prose on the sheet, not as number badges */
       var body = head + "<h3>" + esc(w.title) + "</h3><p>" + esc(w.summary) + "</p>";
       var open = '<span class="open">' + esc(w.org) + "</span>";
       var mot = w.motif ? motif(w.motif) : "";
