@@ -358,10 +358,10 @@
     var el = $("#career-map"), panel = $("#career-panel"), list = $("#career-list"); if (!el) return;
     var x0 = 130, x1 = 1070, y0 = 2001, y1 = 2027;
     function X(y) { return x0 + (y - y0) / (y1 - y0) * (x1 - x0); }
-    var lanes = { Research: 190, Oracle: 236, Meta: 282, Independent: 328 };
+    var lanes = { Research: 190, Oracle: 236, Meta: 282, Consulting: 328 };
     var bands = [["ERP", 2005, 2026.9], ["ARCHITECTURE", 2010, 2026.9], ["LEADERSHIP", 2016, 2026.9], ["AI", 2016, 2026.9], ["BUILDING", 2005, 2016], ["BUILDING", 2025, 2026.9]];
     var bandRow = { ERP: 30, ARCHITECTURE: 56, LEADERSHIP: 82, AI: 108, BUILDING: 134 };
-    var s = '<svg viewBox="0 0 1100 380" role="img" aria-label="Career map from research through Oracle, Meta and independent consulting. Select a node for details.">';
+    var s = '<svg viewBox="0 0 1100 380" role="img" aria-label="Career map from research through Oracle, Meta and enterprise consulting. Select a node for details.">';
     s += '<text class="lane-label" x="0" y="18">WHAT</text>';
     bands.forEach(function (b) { var y = bandRow[b[0]]; s += '<rect class="band" x="' + X(b[1]) + '" y="' + (y - 7) + '" width="' + (X(b[2]) - X(b[1])) + '" height="14" rx="1"/>'; });
     Object.keys(bandRow).forEach(function (k) { s += '<text class="band-label" x="0" y="' + (bandRow[k] + 4) + '">' + k + "</text>"; });

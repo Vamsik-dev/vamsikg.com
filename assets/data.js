@@ -25,7 +25,7 @@ window.SITE = {
   ],
 
   work: [
-    { id: "ai-erp", size: "feature", title: "AI × Oracle ERP", kicker: "Enterprise AI", org: "Independent consulting", years: "2025 –",
+    { id: "ai-erp", size: "feature", title: "AI × Oracle ERP", kicker: "Enterprise AI", org: "Enterprise consulting", years: "2025 –",
       summary: "Assistants, agents and knowledge graphs on top of ERP data and business rules.",
       metric: ["40%+", "less manual effort in enterprise knowledge retrieval"],
       context: "Answers and automation grounded in the company's own ERP records and policies.",
@@ -38,7 +38,7 @@ window.SITE = {
       motif: ["flow", ["CONTEXT", "KNOWLEDGE", "REASONING", "ACTION", "CONTROL"]],
       tags: ["ai", "erp", "ea", "oracle", "graphs", "salesforce", "microsoft", "architecture", "build", "consulting"] },
 
-    { id: "config-intel", size: "wide", title: "Enterprise Configuration Intelligence", kicker: "Oracle Fusion · Readiness", org: "Independent research", years: "2026",
+    { id: "config-intel", size: "wide", title: "Enterprise Configuration Intelligence", kicker: "Oracle Fusion · Readiness", org: "Applied research", years: "2026",
       summary: "Checking go-live readiness from Fusion setup data.",
       context: "A program manager asks three questions: can we create the inventory organization, raise a requisition, release a purchase order? The answers are in Fusion, spread across teams.",
       did: ["Used FSCR's Task Dependency Resolver to build a 149-task Procurement checklist in Oracle's recommended order.",
@@ -85,7 +85,7 @@ window.SITE = {
       motif: ["layers", ["EXPERIENCE", "PROCESS · P2P", "ERP CLOUD", "INTEGRATION · B2B", "CONTROLS · SOX"]],
       tags: ["erp", "procurement", "supply", "ea", "oracle", "cloud", "leadership", "strategy", "architecture", "governance"] },
 
-    { id: "lakehouse", size: "std", title: "ERP data on a lakehouse", kicker: "Data architecture", org: "Independent consulting", years: "2025 –",
+    { id: "lakehouse", size: "std", title: "ERP data on a lakehouse", kicker: "Data architecture", org: "Enterprise consulting", years: "2025 –",
       summary: "Enterprise data models for a global semiconductor manufacturer's Oracle Fusion Cloud ERP program, from supply chain and costing to order-to-cash.",
       context: "The program needed reporting that matched how Oracle actually computes supply, cost and availability.",
       did: ["Designed the enterprise data models on a Databricks and Microsoft Fabric lakehouse with Power BI.",
@@ -96,7 +96,7 @@ window.SITE = {
       motif: ["flow", ["FUSION", "BRONZE", "SILVER", "GOLD", "BI"]],
       tags: ["data", "microsoft", "oracle", "erp", "supply", "finance", "architecture", "build", "consulting"] },
 
-    { id: "dg-compliance", size: "std", title: "Dangerous Goods compliance", kicker: "Rules + ML", org: "Independent consulting", years: "2025 –",
+    { id: "dg-compliance", size: "std", title: "Dangerous Goods compliance", kicker: "Rules + ML", org: "Enterprise consulting", years: "2025 –",
       summary: "A compliance platform combining rule-based reasoning with machine learning, integrated with logistics and procurement.",
       context: "Classifying hazardous goods by hand was slow and risky for supply chain operations.",
       did: ["Architected the platform: deterministic rules first, ML classification second, people for the exceptions.",
@@ -106,7 +106,7 @@ window.SITE = {
       motif: ["flow", ["ITEM", "RULES", "ML", "EXCEPTION", "HUMAN"]],
       tags: ["ai", "governance", "supply", "automation", "apis", "architecture", "consulting"] },
 
-    { id: "process-intel", size: "small", title: "Process intelligence", kicker: "Automation", org: "Independent consulting", years: "2025 –",
+    { id: "process-intel", size: "small", title: "Process intelligence", kicker: "Automation", org: "Enterprise consulting", years: "2025 –",
       summary: "Process mining, RPA and self-healing test automation to remove high-volume manual work.",
       context: "Invoice validations and access reviews consumed repetitive manual effort.",
       did: ["Applied process mining to find the work worth automating.", "Used RPA and self-healing test automation to take it out."],
@@ -124,7 +124,7 @@ window.SITE = {
       outcome: "40% improvement in invoice-to-pay lead times. The starting point for later AI-enabled ERP work.",
       tags: ["ai", "finance", "procurement", "oracle", "build"] },
 
-    { id: "microsoft", size: "small", title: "Microsoft in the ERP landscape", kicker: "Microsoft", org: "Independent consulting", years: "2025 –",
+    { id: "microsoft", size: "small", title: "Microsoft in the ERP landscape", kicker: "Microsoft", org: "Enterprise consulting", years: "2025 –",
       summary: "Microsoft Fabric and Power BI for ERP analytics, and Microsoft Teams as a front door to Oracle ERP workflows.",
       context: "People work in Teams and report in Power BI; the ERP has to meet them there.",
       did: ["Built ERP data models on Microsoft Fabric with Power BI.", "Integrated Oracle ERP workflows with Microsoft Teams."],
@@ -168,7 +168,7 @@ window.SITE = {
       outcome: "Help desk tickets cut by 30%.",
       tags: ["apis", "oracle", "cloud", "build", "procurement"] },
 
-    { id: "fullstack", size: "small", title: "Full-stack systems", kicker: "Engineering", org: "Independent consulting", years: "2025 –",
+    { id: "fullstack", size: "small", title: "Full-stack systems", kicker: "Engineering", org: "Enterprise consulting", years: "2025 –",
       summary: "Full-stack applications, built and shipped end to end.",
       context: "Some problems need an application, not a configuration.",
       did: ["Built full-stack applications with React, Next.js, TypeScript, Node.js and Python/FastAPI.", "Postgres with pgvector, Redis and Celery for background jobs; Supabase where it fits.", "Prepared ML training datasets in Jupyter.", "Deployed on AWS and GCP with CI/CD on GitHub."],
@@ -216,7 +216,7 @@ window.SITE = {
       did: ["Owned strategy, roadmap and OKRs.", "$1.7B+ PO funds freed; $51M from centralized procurement.", "ERP GRC portfolio: SOX, access reviews, SoD."],
       tech: ["Oracle ERP Cloud", "Automation", "GRC"],
       forward: "Owning a portfolio, not just a program: strategy, controls and outcomes together." },
-    { id: "r-independent", lane: "Independent", from: 2025, to: 2026.9, title: "Principal Consultant, ERP, Data & AI", org: "Independent consulting", years: "2025 – present",
+    { id: "r-independent", lane: "Consulting", from: 2025, to: 2026.9, title: "Principal Consultant, ERP, Data & AI", org: "Enterprise consulting", years: "2025 – present",
       context: "Semiconductor, logistics and enterprise clients, from RFP advisory and program management to hands-on delivery.",
       did: ["Enterprise data models on a Databricks and Microsoft Fabric lakehouse.", "AI assistant, agentic platform, RAG and knowledge graphs.", "Hands-on with Fusion FSCR, AI Agent Studio and OIC."],
       tech: ["Oracle Fusion", "Microsoft Fabric", "Salesforce", "Neo4j", "React / Node"],
